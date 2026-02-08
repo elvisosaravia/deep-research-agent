@@ -23,12 +23,14 @@ Deep Research Agent — an AI-powered web research app that searches the web and
 - `research-interface.tsx` — main orchestrator, manages state (idle/searching/streaming/complete/error), uses `useCompletion` from `@ai-sdk/react` with a custom fetch wrapper to intercept response headers
 - `research-form.tsx` — query input
 - `sources-list.tsx` / `source-card.tsx` — source results display
-- `research-report.tsx` — streamed markdown rendering via `react-markdown`
+- `research-report.tsx` — streamed markdown rendering via `react-markdown` with KaTeX math support
+- `theme-provider.tsx` / `theme-toggle.tsx` — dark/light mode via `next-themes`
 
 **Library modules** (`src/lib/`):
 - `exa.ts` — Exa search client singleton with `searchWeb()` helper
 - `openrouter.ts` — OpenRouter provider initialization
 - `prompts.ts` — system and user prompt builders that inject source context
+- `types.ts` — shared TypeScript types (Source, research state)
 - `utils.ts` — `cn()` utility (clsx + tailwind-merge)
 
 **UI components** (`src/components/ui/`): shadcn/ui (New York style) with Radix UI primitives and class-variance-authority for variants.
@@ -39,7 +41,10 @@ Deep Research Agent — an AI-powered web research app that searches the web and
 - All interactive components use `"use client"` directive
 - shadcn/ui config in `components.json` — add new components with `npx shadcn@latest add <component>`
 - Tailwind v4 with `@tailwindcss/postcss` plugin and `@tailwindcss/typography`
-- CSS theme uses OKLCh color variables with light/dark mode support in `globals.css`
+- CSS theme uses OKLCh color variables in `globals.css` — warm parchment (light) / deep ink (dark) editorial palette
+- Typography: Instrument Serif (headings), Source Sans 3 (body), Geist Mono (code)
+- KaTeX loaded via CDN for math rendering in reports
+- Custom animations in `globals.css`: fade-up, gentle-pulse, scan-line, slide-in, cursor-blink
 - ESLint 9 flat config extending `next/core-web-vitals` and `next/typescript`
 
 ## Environment Variables
